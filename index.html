@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viscose BD — ভিসকোস</title>
+<meta name="description" content="Offline bilingual EN/Bangla guide to viscose (rayon) in Bangladesh: regenerated cellulose, wet weakness, MMF trade, shrinkage planner, care checker, wash log and quiz.">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header>
+  <h1 id="title">Viscose BD <span>ভিসকোস</span></h1>
+  <p id="tagline"></p>
+  <button id="langToggle" type="button">বাংলা</button>
+</header>
+<nav id="tabs" role="tablist"></nav>
+<main>
+  <section id="panel-guide" class="panel"><div id="facts" class="grid"></div></section>
+  <section id="panel-types" class="panel" hidden>
+    <div class="controls">
+      <input id="typeSearch" type="search" autocomplete="off">
+      <select id="typeKind">
+        <option value="all">All</option><option value="family">Regenerated family</option>
+        <option value="blend">Blends</option><option value="not">Not viscose</option>
+      </select>
+    </div>
+    <div id="types" class="grid"></div>
+    <p id="typesEmpty" class="empty" hidden></p>
+  </section>
+  <section id="panel-planner" class="panel" hidden>
+    <form id="planForm" class="form">
+      <label><span data-i18n="finLength"></span><input id="finLength" type="number" min="0.01" max="10000" step="0.01" value="3" required></label>
+      <label><span data-i18n="finWidth"></span><input id="finWidth" type="number" min="1" max="1000" step="0.1" value="110" required></label>
+      <label><span data-i18n="warpShrink"></span><input id="warpShrink" type="number" min="0" max="30" step="0.1" value="5" required></label>
+      <label><span data-i18n="weftShrink"></span><input id="weftShrink" type="number" min="0" max="30" step="0.1" value="3" required></label>
+      <label><span data-i18n="gsm"></span><input id="gsm" type="number" min="1" max="2000" step="1" value="140" required></label>
+      <button type="submit" data-i18n="calculate"></button>
+    </form>
+    <div id="planOut" class="result" aria-live="polite"></div>
+  </section>
+  <section id="panel-care" class="panel" hidden>
+    <form id="careForm" class="form">
+      <label><span data-i18n="fibre"></span><select id="careFibre"></select></label>
+      <label><span data-i18n="washTemp"></span><input id="washTemp" type="number" min="0" max="100" step="1" value="30" required></label>
+      <label><span data-i18n="tumble"></span><select id="tumble"><option value="no">No</option><option value="yes">Yes</option></select></label>
+      <label><span data-i18n="wring"></span><select id="wring"><option value="no">No</option><option value="yes">Yes</option></select></label>
+      <button type="submit" data-i18n="check"></button>
+    </form>
+    <div id="careOut" class="result" aria-live="polite"></div>
+  </section>
+  <section id="panel-log" class="panel" hidden>
+    <form id="logForm" class="form">
+      <label><span data-i18n="date"></span><input id="logDate" type="date" required></label>
+      <label><span data-i18n="item"></span><input id="logItem" type="text" maxlength="120" required></label>
+      <label><span data-i18n="washTemp"></span><input id="logTemp" type="number" min="0" max="100" step="1" required></label>
+      <label><span data-i18n="note"></span><input id="logNote" type="text" maxlength="200"></label>
+      <button type="submit" data-i18n="add"></button>
+    </form>
+    <p id="logMsg" class="msg" aria-live="polite"></p>
+    <div id="logList"></div>
+    <div class="controls">
+      <button id="exportBtn" type="button" data-i18n="export"></button>
+      <label class="fileBtn"><span data-i18n="import"></span><input id="importFile" type="file" accept="application/json" hidden></label>
+      <button id="eraseBtn" type="button" data-i18n="erase"></button>
+    </div>
+  </section>
+  <section id="panel-quiz" class="panel" hidden>
+    <div id="quizBox"></div>
+    <p id="quizBest" class="msg"></p>
+  </section>
+</main>
+<footer id="footer"></footer>
+<script src="js/core.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
